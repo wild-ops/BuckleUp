@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buckle Up — Safe Driving PSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D62828;
+    --yellow: #F7B731;
+    --black: #0C0C0C;
+    --offwhite: #F2EFE9;
+    --gray: #1E1E1E;
+    --mid: #2E2E2E;
+    --text-muted: #888;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--offwhite);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--offwhite);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.015) 60px,
+      rgba(255,255,255,0.015) 61px
+    );
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .hero-tag span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--yellow);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+  }
+
+  .hero-title .line-red { color: var(--red); display: block; }
+  .hero-title .line-white { color: var(--offwhite); display: block; }
+  .hero-title .line-outline {
+    display: block;
+    -webkit-text-stroke: 2px var(--offwhite);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #aaa;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    transition: background 0.2s, transform 0.2s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover { background: #b01f1f; transform: translateX(4px); }
+  .hero-cta .arrow { font-size: 18px; transition: transform 0.2s; }
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.02) 18px,
+      rgba(255,255,255,0.02) 19px
+    );
+  }
+
+  .big-stat {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .big-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(100px, 14vw, 200px);
+    color: var(--red);
+    line-height: 1;
+    display: block;
+    text-shadow: 0 0 80px rgba(214,40,40,0.3);
+  }
+
+  .big-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--offwhite);
+    margin-top: 8px;
+  }
+
+  .big-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .ticker {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 46px;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-track span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .stat-cell {
+    padding: 48px 36px;
+    border-right: 1px solid #2a2a2a;
+    transition: background 0.3s;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell:hover { background: var(--gray); }
+
+  .stat-cell .num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 64px;
+    color: var(--yellow);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-cell .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .stat-cell .desc {
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 100px 80px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    gap: 40px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.92;
+    color: var(--offwhite);
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--yellow);
+  }
+
+  /* ─── WHY IT MATTERS ─── */
+  #why { background: var(--gray); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #2a2a2a;
+  }
+
+  .why-card {
+    background: var(--gray);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .why-card:hover { background: #252525; }
+
+  .why-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .why-icon {
+    width: 48px;
+    height: 4px;
+    background: var(--red);
+    margin-bottom: 24px;
+  }
+  .why-card:nth-child(2) .why-icon,
+  .why-card:nth-child(4) .why-icon { background: var(--yellow); }
+
+  .why-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--offwhite);
+  }
+
+  .why-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #999;
+  }
+
+  .why-card .stat-pill {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+  .why-card:nth-child(2) .stat-pill,
+  .why-card:nth-child(4) .stat-pill { background: var(--yellow); color: var(--black); }
+
+  /* ─── FACTS ─── */
+  #facts { background: var(--black); }
+
+  .facts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #222;
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px;
+    align-items: center;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 28px 36px;
+    gap: 36px;
+    transition: background 0.2s;
+  }
+  .fact-row:last-child { border-bottom: none; }
+  .fact-row:hover { background: #0f0f0f; }
+
+  .fact-row .num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .fact-row .text {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+  .fact-row .text strong { color: var(--offwhite); }
+
+  .fact-row .source {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #444;
+    text-align: right;
+  }
+
+  /* ─── HABITS ─── */
+  #habits { background: var(--red); }
+
+  #habits .section-title { color: #fff; }
+  #habits .section-eyebrow { color: rgba(255,255,255,0.6); }
+
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .habit-card {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 36px 32px;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .habit-card:hover {
+    background: rgba(0,0,0,0.4);
+    transform: translateY(-4px);
+  }
+
+  .habit-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .habit-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .habit-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ─── MYTH BUSTER ─── */
+  #myths { background: var(--gray); }
+
+  .myth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .myth-card {
+    border: 1px solid #333;
+    overflow: hidden;
+  }
+
+  .myth-top {
+    background: #1a1a1a;
+    padding: 24px 28px;
+    border-bottom: 1px solid #333;
+  }
+
+  .myth-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .myth-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--offwhite);
+    line-height: 1.3;
+  }
+
+  .myth-bottom {
+    background: var(--gray);
+    padding: 24px 28px;
+  }
+
+  .myth-bottom .fact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+
+  .myth-bottom p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #aaa;
+  }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    background: var(--yellow);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cta-banner h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(50px, 7vw, 100px);
+    color: var(--black);
+    line-height: 0.9;
+  }
+
+  .cta-banner h2 span { display: block; color: var(--red); }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-end;
+  }
+
+  .cta-right p {
+    font-size: 15px;
+    color: #333;
+    max-width: 280px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    background: var(--black);
+    color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    transition: background 0.2s;
+  }
+  .btn-dark:hover { background: #222; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid #1e1e1e;
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+  }
+
+  .footer-right {
+    font-size: 12px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+  .big-stat {
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 300px; }
+    .hero-left { padding: 60px 24px 40px; }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 24px; }
+    .why-grid, .myth-grid, .habits-grid { grid-template-columns: 1fr; }
+    .fact-row { grid-template-columns: 60px 1fr; }
+    .fact-row .source { display: none; }
+    .cta-banner { grid-template-columns: 1fr; padding: 48px 24px; }
+    .cta-right { align-items: flex-start; }
+    .cta-right p { text-align: left; }
+    footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BuckleUp</div>
+  <ul class="nav-links">
+    <li><a href="#why">Why It Matters</a></li>
+    <li><a href="#facts">The Facts</a></li>
+    <li><a href="#habits">Safe Habits</a></li>
+    <li><a href="#myths">Myth Busters</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-tag"><span>Safe Driving PSA</span></div>
+    <h1 class="hero-title">
+      <span class="line-red">Click</span>
+      <span class="line-white">It or</span>
+      <span class="line-outline">Risk It.</span>
+    </h1>
+    <p class="hero-sub">Every year, thousands of lives are lost in crashes where seatbelts could have made the difference. One simple click takes less than 3 seconds — and it could save your life.</p>
+    <a href="#facts" class="hero-cta">See The Facts <span class="arrow">→</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="big-stat">
+      <span class="big-num">15K+</span>
+      <div class="big-label">Lives saved per year</div>
+      <div class="big-sub">Seatbelts save over 15,000 American lives every single year, according to the NHTSA.</div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Buckle Up Every Trip</span>
+      <span>★</span>
+      <span>Seatbelts Save Lives</span>
+      <span>★</span>
+      <span>Click It or Ticket</span>
+      <span>★</span>
+      <span>Every Seat. Every Time.</span>
+      <span>★</span>
+      <span>One Click. One Life.</span>
+      <span>★</span>
+      <span>Buckle Up Every Trip</span>
+      <span>★</span>
+      <span>Seatbelts Save Lives</span>
+      <span>★</span>
+      <span>Click It or Ticket</span>
+      <span>★</span>
+      <span>Every Seat. Every Time.</span>
+      <span>★</span>
+      <span>One Click. One Life.</span>
+      <span>★</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <span class="num">45%</span>
+    <span class="label">Of crash deaths</span>
+    <p class="desc">Nearly half of all people killed in traffic crashes were not wearing a seatbelt.</p>
+  </div>
+  <div class="stat-cell">
+    <span class="num">30×</span>
+    <span class="label">Ejection risk</span>
+    <p class="desc">Unbelted drivers are 30 times more likely to be thrown from the vehicle.</p>
+  </div>
+  <div class="stat-cell">
+    <span class="num">45%</span>
+    <span class="label">Injury reduction</span>
+    <p class="desc">Wearing a lap and shoulder belt reduces serious injury risk by up to 45%.</p>
+  </div>
+  <div class="stat-cell">
+    <span class="num">91%</span>
+    <span class="label">Usage rate</span>
+    <p class="desc">91% of Americans buckle up — but the 9% who don't make up nearly half of traffic deaths.</p>
+  </div>
+</div>
+
+<!-- WHY IT MATTERS -->
+<section id="why">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">The Stakes</div>
+      <h2 class="section-title">Why It<br><em>Matters.</em></h2>
+    </div>
+    <p style="max-width:340px; color:#666; font-size:15px; line-height:1.7;">A seatbelt is the single most effective safety device in your vehicle. Here's what the data tells us about what happens when you don't use it.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" data-num="01">
+      <div class="why-icon"></div>
+      <div class="stat-pill">Fatal Crashes</div>
+      <h3>The Numbers Are Stark</h3>
+      <p>In 2022, over 26,000 passenger vehicle occupants died in crashes. Of those, more than 43% were unrestrained. That means buckled drivers were dramatically more likely to survive the exact same type of crash.</p>
+    </div>
+    <div class="why-card" data-num="02">
+      <div class="why-icon"></div>
+      <div class="stat-pill">Physics Don't Lie</div>
+      <h3>What Actually Happens</h3>
+      <p>In a crash at just 35 mph, an unbelted person continues moving forward at full speed. Without a seatbelt, your body slams into the steering wheel, dashboard, or windshield — or gets ejected entirely. A seatbelt spreads that force across your strongest bones.</p>
+    </div>
+    <div class="why-card" data-num="03">
+      <div class="why-icon"></div>
+      <div class="stat-pill">Short Trips</div>
+      <h3>No Trip Is Too Short</h3>
+      <p>Most serious crashes happen within 25 miles of home. The idea that "I'm only going down the street" is one of the most dangerous myths in driving. An impact can happen at any speed, at any distance from your destination.</p>
+    </div>
+    <div class="why-card" data-num="04">
+      <div class="why-icon"></div>
+      <div class="stat-pill">Back Seat</div>
+      <h3>Back Seats Aren't Safe Either</h3>
+      <p>In a crash, an unbelted rear passenger becomes a projectile — endangering themselves and front-seat occupants. Studies show unbelted rear passengers can double the fatality risk for front-seat riders. Every seat matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section id="facts">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Verified Data</div>
+      <h2 class="section-title">5 Facts You<br><em>Need to Know.</em></h2>
+    </div>
+  </div>
+  <div class="facts-list">
+    <div class="fact-row">
+      <div class="num">01</div>
+      <div class="text">Seatbelts reduce the risk of death for front-seat passengers by <strong>45%</strong> and for light truck occupants by <strong>60%.</strong></div>
+      <div class="source">NHTSA, 2023</div>
+    </div>
+    <div class="fact-row">
+      <div class="num">02</div>
+      <div class="text">In 2021, seatbelts saved an estimated <strong>14,955 lives</strong> in the United States alone. If all occupants had worn seatbelts, an additional <strong>2,500 lives</strong> could have been saved.</div>
+      <div class="source">CDC Road Safety</div>
+    </div>
+    <div class="fact-row">
+      <div class="num">03</div>
+      <div class="text">People who are <strong>ejected from a vehicle</strong> during a crash are about <strong>30 times more likely to die</strong> than those who stay inside. Seatbelts are the only thing keeping you in the car.</div>
+      <div class="source">IIHS Data</div>
+    </div>
+    <div class="fact-row">
+      <div class="num">04</div>
+      <div class="text">Teens and young adults (ages <strong>18–34</strong>) have the <strong>lowest seatbelt usage rates</strong> of any age group — yet they account for a disproportionately high share of traffic fatalities.</div>
+      <div class="source">CDC, 2022</div>
+    </div>
+    <div class="fact-row">
+      <div class="num">05</div>
+      <div class="text">Across 49 U.S. states, it is <strong>illegal to drive unbelted</strong>. Fines range from $25 to over $200. Beyond the legal risk, unbelted drivers pay more in insurance and medical bills after crashes.</div>
+      <div class="source">GHSA Laws</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFE HABITS -->
+<section id="habits">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Take Action</div>
+      <h2 class="section-title">Build These<br>Habits Now.</h2>
+    </div>
+  </div>
+  <div class="habits-grid">
+    <div class="habit-card">
+      <div class="habit-num">01</div>
+      <h3>Belt Before Ignition</h3>
+      <p>Make it a non-negotiable rule: seatbelt goes on before the car starts. Not after. Not at the end of the driveway. Every single time, without exception.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">02</div>
+      <h3>Fit It Correctly</h3>
+      <p>Lap belt sits low across your hip bones — not your stomach. Shoulder strap crosses your chest and collarbone. Never tuck it behind your back or under your arm.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">03</div>
+      <h3>Check Every Seat</h3>
+      <p>Be the driver who makes sure every passenger is buckled before pulling out. It takes 10 seconds. As the driver, you are legally and morally responsible for everyone in your car.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">04</div>
+      <h3>No Exceptions Rule</h3>
+      <p>Short trip? Buckle up. Back seat? Buckle up. Late and in a rush? Still buckle up. Crashes don't check how far you're traveling or how confident you feel behind the wheel.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">05</div>
+      <h3>Speak Up for Others</h3>
+      <p>If you're a passenger and the driver isn't buckled — say something. If a friend won't buckle up, don't drive until they do. Peer pressure works both ways.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">06</div>
+      <h3>Model the Behavior</h3>
+      <p>Younger siblings, kids, and new drivers watch what you do. When you buckle up without being asked, you're teaching the people around you that it's normal, automatic, and non-negotiable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MYTH BUSTERS -->
+<section id="myths">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Myth vs. Fact</div>
+      <h2 class="section-title">Stop Believing<br><em>These Myths.</em></h2>
+    </div>
+    <p style="max-width:300px; color:#666; font-size:15px; line-height:1.7;">These common excuses are costing lives. Here's the truth behind the most dangerous myths about seatbelts.</p>
+  </div>
+  <div class="myth-grid">
+    <div class="myth-card">
+      <div class="myth-top">
+        <div class="myth-label">Myth</div>
+        <div class="myth-text">"Seatbelts trap you if the car catches fire or goes underwater."</div>
+      </div>
+      <div class="myth-bottom">
+        <div class="fact-label">Reality</div>
+        <p>Fire or water crashes account for less than 0.1% of all crashes. Being knocked unconscious in an unbelted crash — which is far more common — makes escape completely impossible. A seatbelt keeps you conscious and in control.</p>
+      </div>
+    </div>
+    <div class="myth-card">
+      <div class="myth-top">
+        <div class="myth-label">Myth</div>
+        <div class="myth-text">"I'm a good driver. I don't need a seatbelt for short trips."</div>
+      </div>
+      <div class="myth-bottom">
+        <div class="fact-label">Reality</div>
+        <p>Most fatal crashes happen within 25 miles of home, at speeds under 40 mph. Being a skilled driver doesn't protect you from other drivers running red lights, texting, or losing control. You don't buckle up because you're a bad driver — you buckle up because others can be.</p>
+      </div>
+    </div>
+    <div class="myth-card">
+      <div class="myth-top">
+        <div class="myth-label">Myth</div>
+        <div class="myth-text">"Airbags will protect me just as well as a seatbelt."</div>
+      </div>
+      <div class="myth-bottom">
+        <div class="fact-label">Reality</div>
+        <p>Airbags are designed to work WITH seatbelts, not instead of them. Without a seatbelt, an airbag deploying at 200 mph can cause serious injury or death on its own. The two systems are engineered as a team — you need both.</p>
+      </div>
+    </div>
+    <div class="myth-card">
+      <div class="myth-top">
+        <div class="myth-label">Myth</div>
+        <div class="myth-text">"It's better to be thrown clear of a crash than trapped inside."</div>
+      </div>
+      <div class="myth-bottom">
+        <div class="fact-label">Reality</div>
+        <p>Being "thrown clear" typically means being thrown through glass, over pavement, or under other vehicles at highway speed. Ejection is one of the most fatal outcomes in any crash. The inside of a modern car with crumple zones is the safest place to be.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>
+    One Click.
+    <span>One Life.</span>
+    Don't Risk It.
+  </h2>
+  <div class="cta-right">
+    <p>Share this page with someone who needs to hear it. Your friends, your family, new drivers — everyone deserves to know the facts.</p>
+    <a href="#" class="btn-dark">Share This Page →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">BuckleUp PSA</div>
+  <div class="footer-right">Sources: NHTSA · CDC · IIHS · GHSA &nbsp;|&nbsp; Safe Driving PSA Project by Alexius</div>
+</footer>
+
+</body>
+</html>
